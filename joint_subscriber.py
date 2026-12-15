@@ -1,13 +1,14 @@
 """
-UR5e Joint State Subscriber - Student Starter Code
+UR5e Joint State Subscriber - Instructor Solution
 
 학습 목표:
-1. ROS2 Subscriber를 생성할 수 있다.
-2. Callback 함수의 역할을 이해할 수 있다.
-3. JointState 메시지에서 관절 데이터를 추출할 수 있다.
-4. Radian을 Degree로 변환할 수 있다.
+1. ROS2 Subscriber 생성
+2. Subscription Callback 이해
+3. JointState 메시지에서 관절 데이터 추출
+4. Radian을 Degree로 변환
 
-TODO 5 ~ TODO 6을 순서대로 완성하세요.
+실행 방법:
+    python3 solution/joint_subscriber.py
 """
 
 import math
@@ -24,25 +25,26 @@ class JointSubscriber(Node):
 
         super().__init__('joint_subscriber')
 
-        # 메시지 수신 횟수
+        # Callback 실행 횟수
         self.message_count = 0
 
         # 화면 출력 주기 관리
         self.last_display_time = None
 
-        # TODO 5: Subscriber 생성
-        # Message Type: JointState
-        # Topic: /joint_states
-        # Callback: self.listener_callback
-        # Queue Depth: 10
+        # ANSWER 5: Subscriber 생성
+        #
+        # Publisher와 동일한 Message Type과
+        # Topic 이름을 사용합니다.
+        #
+        # 메시지가 수신되어 처리될 때
+        # listener_callback 함수가 실행됩니다.
 
-        self.subscription = None
-
-        if self.subscription is None:
-            self.get_logger().warning(
-                'TODO 5: Subscriber를 먼저 완성하세요.'
-            )
-            return
+        self.subscription = self.create_subscription(
+            JointState,
+            '/joint_states',
+            self.listener_callback,
+            10
+        )
 
         self.get_logger().info(
             'Joint Subscriber started.'
@@ -51,38 +53,48 @@ class JointSubscriber(Node):
 
     def listener_callback(self, msg):
 
-        # 메시지를 수신할 때마다 횟수 증가
+        # Callback 실행 횟수 증가
         self.message_count += 1
 
-        # TODO 6-1: JointState 데이터 추출
-        # msg에서 관절 이름과 위치를 가져오세요.
+        # ANSWER 6-1: JointState 데이터 추출
+        #
+        # 수신한 메시지 객체에서
+        # 관절 이름과 위치를 가져옵니다.
 
-        joint_names = []
-        positions_rad = []
+        joint_names = msg.name
+        positions_rad = msg.position
 
+        # UR5e 실습용 기본 데이터 검사
         if (
             len(joint_names) != 6
             or len(positions_rad) != 6
         ):
             self.get_logger().warning(
-                'TODO 6-1: 6개 관절 데이터를 추출하세요.',
+                'Invalid joint data count.',
                 throttle_duration_sec=2.0
             )
             return
 
-        # TODO 6-2: Radian을 Degree로 변환
-        # Hint: math.degrees()
+        # ANSWER 6-2: Radian을 Degree로 변환
+        #
+        # ROS2 통신에서는 Radian을 사용하고,
+        # 사람이 쉽게 이해하도록 Degree도 출력합니다.
 
-        positions_deg = []
+        positions_deg = [
+            math.degrees(angle)
+            for angle in positions_rad
+        ]
 
         if len(positions_deg) != len(joint_names):
             self.get_logger().warning(
-                'TODO 6-2: Radian을 Degree로 변환하세요.',
+                'Joint conversion count mismatch.',
                 throttle_duration_sec=2.0
             )
             return
 
-        # 화면 출력은 최대 초당 1회로 제한
+        # 화면 출력만 최대 초당 1회로 제한합니다.
+        # 메시지 수신 주파수를 변경하지 않습니다.
+
         current_time = time.monotonic()
 
         if (
@@ -93,7 +105,7 @@ class JointSubscriber(Node):
 
         self.last_display_time = current_time
 
-        # 수신 데이터 출력
+        # 관절 상태 출력
         print('\n' + '=' * 65)
 
         print(
@@ -110,6 +122,7 @@ class JointSubscriber(Node):
 
         print('-' * 65)
 
+        # 동일한 Index의 데이터를 함께 출력합니다.
         for name, rad, deg in zip(
             joint_names,
             positions_rad,
