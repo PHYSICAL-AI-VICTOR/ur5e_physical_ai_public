@@ -1,90 +1,106 @@
-# UR5e Physical AI
+# UR5e Physical AI — 학생용
+
+## 1. 강의 주제
 
 로봇팔 구조와 ROS2 통신 기초
 
-## Branch
+UR5e 로봇팔을 활용하여 Python Publisher와 Subscriber를 구현하고 ROS2 Topic 통신 및 관절값에 따른 자세 변화를 학습합니다.
 
-- main: 학생용 실습 시작 코드
-- solution: 강사용 정답 코드
+## 2. 학생용 교재
 
-코드잇 강의 평가를 위해 두 Branch를 모두 공개합니다.
-실제 강의에서는 실습 종료 후 정답을 제공합니다.
+[Notion 학생용 교재](https://careful-cord-c39.notion.site/01_Student-63717ebbc25583a796128150695006a7)
 
-## Environment
+## 3. 실습 환경
 
 - Ubuntu 22.04
 - ROS2 Humble
 - Python 3
-- UR5e / RViz2
+- UR5e
+- RViz2
 
-## Installation
+## 4. 필수 패키지 설치
 
 ```bash
 sudo apt update
-sudo apt install -y ros-humble-ur-description \
-    ros-humble-robot-state-publisher \
-    ros-humble-rviz2 ros-humble-xacro \
-    ros-humble-rclpy ros-humble-sensor-msgs \
-    ros-humble-launch-ros git
+
+sudo apt install -y \
+  ros-humble-ur-description \
+  ros-humble-robot-state-publisher \
+  ros-humble-rviz2 \
+  ros-humble-xacro \
+  ros-humble-rclpy \
+  ros-humble-sensor-msgs \
+  ros-humble-launch-ros \
+  git
 ```
 
-## Clone
-
-학생용:
+## 5. 실습 코드 다운로드
 
 ```bash
-git clone -b main --single-branch https://github.com/PHYSICAL-AI-VICTOR/ur5e_physical_ai_public.git ur5e_student
+cd ~
+
+git clone -b main --single-branch \
+https://github.com/PHYSICAL-AI-VICTOR/ur5e_physical_ai_public.git \
+ur5e_student
 ```
 
-강사용:
+## 6. ROS2 환경 설정
 
-```bash
-git clone -b solution --single-branch https://github.com/PHYSICAL-AI-VICTOR/ur5e_physical_ai_public.git ur5e_solution
-```
-
-## Execution
-
-모든 Terminal에서 다음 명령어를 실행합니다.
+모든 터미널에서 다음 명령어를 실행합니다.
 
 ```bash
 source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=88
+cd ~/ur5e_student
 ```
 
-Clone한 디렉토리로 이동한 후 각각 실행합니다.
+## 7. 실습 파일
 
-Terminal 1:
+| 파일명 | 역할 |
+|---|---|
+| ur5e_view.launch.py | UR5e 모델 및 RViz2 실행 |
+| joint_publisher.py | 관절 상태 데이터 발행 |
+| joint_subscriber.py | 관절 상태 데이터 수신 및 출력 |
+
+학생용 교재를 참고하여 TODO 1~6을 완성합니다.
+
+## 8. 실행 방법
+
+**Terminal 1 — UR5e 모델 실행**
 
 ```bash
 ros2 launch ur5e_view.launch.py
 ```
 
-Terminal 2:
+**Terminal 2 — Publisher 실행**
 
 ```bash
 python3 joint_publisher.py
 ```
 
-Terminal 3:
+**Terminal 3 — Subscriber 실행**
 
 ```bash
 python3 joint_subscriber.py
 ```
 
-학생용 코드는 TODO 구현 완료 후 정상 동작합니다.
+**Terminal 4 — Topic 확인**
 
-## Robot Model
+```bash
+ros2 topic info /joint_states
+ros2 topic echo /joint_states --once
+ros2 topic hz /joint_states
+```
 
-Universal Robots UR5e
+## 9. 로봇 모델 출처
 
-https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/humble
+- [Universal Robots UR5e](https://www.universal-robots.com/products/ur5e/)
+- [Universal Robots ROS2 Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/humble)
 
-공식 ur_description 패키지를 사용합니다.
-외부 로봇 모델 파일은 직접 배포하지 않습니다.
+공식 ur_description 패키지에서 제공하는 모델을 사용합니다.
 
 ## Copyright
 
-Copyright (c) 2026 PHYSICAL-AI-VICTOR.
+Copyright © 2026 PHYSICAL-AI-VICTOR.
 
-직접 작성한 코드는 교육 실습 및 강의 평가용으로 제공됩니다.
-허가 없는 상업적 이용 및 재배포를 금지합니다.
+본인이 작성한 코드는 교육 및 평가 목적으로 제공하며, 무단 상업적 이용 및 재배포를 금지합니다.
