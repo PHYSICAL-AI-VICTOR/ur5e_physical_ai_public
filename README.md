@@ -4,7 +4,7 @@
 
 로봇팔 구조와 ROS2 통신 기초
 
-UR5e 로봇팔을 활용하여 Python Publisher와 Subscriber를 구현하고 ROS2 Topic 통신 및 관절값에 따른 자세 변화를 학습합니다.
+UR5e 6축 로봇팔을 활용하여 Python으로 ROS2 Publisher와 Subscriber를 구현하고 Topic 통신 및 관절값에 따른 자세 변화를 학습합니다.
 
 ## 2. 학생용 교재
 
