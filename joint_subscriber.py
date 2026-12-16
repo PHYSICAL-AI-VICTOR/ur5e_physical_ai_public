@@ -8,7 +8,7 @@ UR5e Joint State Subscriber - Instructor Solution
 4. Radian을 Degree로 변환
 
 실행 방법:
-    python3 solution/joint_subscriber.py
+    python3 joint_subscriber.py
 """
 
 import math

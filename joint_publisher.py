@@ -8,7 +8,7 @@ UR5e Joint State Publisher - Instructor Solution
 4. Topic을 통한 관절 상태 발행
 
 실행 방법:
-    python3 solution/joint_publisher.py
+    python3 joint_publisher.py
 
 주의:
     실제 로봇을 제어하는 코드가 아닙니다.
