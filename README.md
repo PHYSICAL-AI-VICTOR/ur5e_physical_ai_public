@@ -1,4 +1,4 @@
-# UR5e Physical AI — 강사용
+# UR5e Physical AI — for Tutor
 
 ## 1. 강의 주제
 
@@ -109,6 +109,6 @@ ros2 topic hz /joint_states
 
 ## Copyright
 
-Copyright © 2026 PHYSICAL-AI-VICTOR.
+Copyright © 2026 이충현 PHYSICAL-AI-VICTOR.
 
 본인이 작성한 코드는 교육 및 평가 목적으로 제공하며, 무단 상업적 이용 및 재배포를 금지합니다.
