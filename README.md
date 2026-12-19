@@ -8,29 +8,31 @@
 
 ## 2. 강사용 교재
 
-[Notion 강사용 교재 및 실습 해설](https://careful-cord-c39.notion.site/02_Instructor-48917ebbc2558306908f01eb925f9fec)
+[Notion 강사용 교재 및 실습 해설](https://careful-cord-c39.notion.site/For-Tutor-48917ebbc2558306908f01eb925f9fec)
 
 ## 3. 실습 환경
 
-- Ubuntu 22.04
-- ROS2 Humble
-- Python 3
+- Ubuntu 24.04 LTS
+- ROS2 Jazzy
+- Python 3.12
 - UR5e
 - RViz2
 
 ## 4. 필수 패키지 설치
 
+ROS2 Jazzy Desktop이 설치된 Ubuntu 24.04 LTS 환경에서 진행합니다.
+
 ```bash
 sudo apt update
 
 sudo apt install -y \
-  ros-humble-ur-description \
-  ros-humble-robot-state-publisher \
-  ros-humble-rviz2 \
-  ros-humble-xacro \
-  ros-humble-rclpy \
-  ros-humble-sensor-msgs \
-  ros-humble-launch-ros \
+  ros-jazzy-ur-description \
+  ros-jazzy-robot-state-publisher \
+  ros-jazzy-rviz2 \
+  ros-jazzy-xacro \
+  ros-jazzy-rclpy \
+  ros-jazzy-sensor-msgs \
+  ros-jazzy-launch-ros \
   git
 ```
 
@@ -49,7 +51,7 @@ ur5e_solution
 모든 터미널에서 다음 명령어를 실행합니다.
 
 ```bash
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=88
 cd ~/ur5e_solution
 ```
@@ -67,7 +69,7 @@ cd ~/ur5e_solution
 **Terminal 1 — UR5e 모델 실행**
 
 ```bash
-ros2 launch ur5e_view.launch.py
+ros2 launch ./ur5e_view.launch.py
 ```
 
 **Terminal 2 — Publisher 실행**
@@ -94,16 +96,16 @@ ros2 topic hz /joint_states
 
 - Publisher: 1개
 - Subscription: 2개
-- 메시지 발행 주기: 약 10Hz
+- 메시지 발행 주파수: 약 10 Hz
 - 6개 관절의 Radian 및 Degree 출력
-- J1 관절값을 0도에서 45도로 변경하면 RViz2 자세 변경
+- J1 관절값을 0도에서 45도로 변경하고 Publisher를 재실행하면 RViz2 자세 변경
 
 상세 풀이 및 결과 해석은 강사용 Notion 교재를 참고합니다.
 
 ## 10. 로봇 모델 출처
 
 - [Universal Robots UR5e](https://www.universal-robots.com/products/ur5e/)
-- [Universal Robots ROS2 Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/humble)
+- [Universal Robots ROS2 Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/jazzy)
 
 공식 ur_description 패키지에서 제공하는 모델을 사용합니다.
 
