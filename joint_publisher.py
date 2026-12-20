@@ -1,133 +1,91 @@
+"""UR5e 가상 관절 상태 발행 | 학생용
+기본 목표 J1은 45도입니다. --j1 0 옵션으로 Home을 유지합니다.
+TODO 1~4를 완성하세요. 보간 코드는 강사가 제공합니다.
 """
-UR5e Joint State Publisher - Student Starter Code
-
-학습 목표:
-1. ROS2 Publisher를 생성할 수 있다.
-2. Degree를 Radian으로 변환할 수 있다.
-3. JointState 메시지를 구성할 수 있다.
-4. Topic으로 관절 상태를 발행할 수 있다.
-
-TODO 1 ~ TODO 4를 순서대로 완성하세요.
-"""
-
+import argparse
 import math
+import time
 
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 
+from ur5e_motion import UR5eMotion
 
-# UR5e의 6개 관절 이름
 JOINT_NAMES = [
-    'shoulder_pan_joint',
-    'shoulder_lift_joint',
-    'elbow_joint',
-    'wrist_1_joint',
-    'wrist_2_joint',
-    'wrist_3_joint'
+    'shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint',
+    'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint'
 ]
+# 학생 실습 | 첫 번째 값이 J1의 목표 각도입니다. 단위는 도입니다.
+TARGET_DEG = [45., -90., 90., -90., 0., 0.]
 
 
-# UR5e 실습용 Home 자세 (degree)
-JOINT_POSITIONS_DEG = [
-    0.0,
-    -90.0,
-    90.0,
-    -90.0,
-    0.0,
-    0.0
-]
+def basic_motion(j1=None):
+    robot = UR5eMotion()
+    target = TARGET_DEG.copy()
+    if j1 is not None:
+        target[0] = j1
+    robot.hold(4.0)
+    robot.movej(target, duration=6.0)
+    return robot
 
 
 class JointPublisher(Node):
-
-    def __init__(self):
-
+    def __init__(self, j1=None, motion=None):
         super().__init__('joint_publisher')
+        self.robot = basic_motion(j1) if motion is None else motion
 
-        # TODO 1: Publisher 생성
-        # Message Type: JointState
-        # Topic: /joint_states
-        # Queue Depth: 10
-
+        # TODO 1. JointState 발행자 생성 | 토픽 /joint_states, 큐 깊이 10
         self.publisher_ = None
-
         if self.publisher_ is None:
-            self.get_logger().warning(
-                'TODO 1: Publisher를 먼저 완성하세요.'
-            )
+            self.get_logger().warning('Publisher 생성 코드를 완성하세요.')
             return
 
-        # 0.1초마다 timer_callback 실행
-        self.timer = self.create_timer(
-            0.1,
-            self.timer_callback
-        )
-
-        self.get_logger().info(
-            'Joint Publisher started.'
-        )
-
+        self.started = time.monotonic()
+        self.timer = self.create_timer(0.1, self.timer_callback)
+        self.get_logger().info('가상 관절 상태 발행 시작 | 목표 10 Hz')
 
     def timer_callback(self):
+        # 강사 제공 | 지금 발행할 각도 6개를 도 단위로 계산합니다.
+        elapsed = time.monotonic() - self.started
+        current_deg = self.robot.positions_at(elapsed)
 
-        # TODO 2: Degree를 Radian으로 변환
-        # JOINT_POSITIONS_DEG의 6개 각도를 변환하세요.
-        # Hint: math.radians()
-
+        # TODO 2. current_deg의 각 값을 math.radians()로 변환
         positions_rad = []
-
         if len(positions_rad) != len(JOINT_NAMES):
-            self.get_logger().warning(
-                'TODO 2: 6개 관절 각도를 변환하세요.',
-                throttle_duration_sec=2.0
-            )
+            self.get_logger().warning('각도 6개를 변환하세요.', throttle_duration_sec=2.)
             return
 
-        # JointState 메시지 객체 생성
         msg = JointState()
-
-        # 현재 ROS2 시간 기록
         msg.header.stamp = self.get_clock().now().to_msg()
 
-        # TODO 3: JointState 메시지 구성
-        # msg.name에 관절 이름을 저장하세요.
-        # msg.position에 Radian 각도를 저장하세요.
-
+        # TODO 3. JOINT_NAMES와 positions_rad를 같은 순서로 저장
         msg.name = []
         msg.position = []
-
-        if (
-            len(msg.name) != len(JOINT_NAMES)
-            or len(msg.position) != len(JOINT_NAMES)
-        ):
-            self.get_logger().warning(
-                'TODO 3: JointState 메시지를 완성하세요.',
-                throttle_duration_sec=2.0
-            )
+        if len(msg.name) != 6 or len(msg.position) != 6:
+            self.get_logger().warning('JointState를 완성하세요.', throttle_duration_sec=2.)
             return
 
-        # TODO 4: 메시지 발행
-        # 생성한 Publisher를 사용하여 msg를 발행하세요.
-
+        # TODO 4. 생성한 Publisher로 msg 발행
         pass
 
 
 def main(args=None):
-
-    rclpy.init(args=args)
-
-    node = JointPublisher()
-
+    parser = argparse.ArgumentParser(description='UR5e RViz2 실습')
+    parser.add_argument('--j1', type=float, help='첫 관절 목표 각도(도)')
+    options, ros_args = parser.parse_known_args(args)
+    if options.j1 is not None and not math.isfinite(options.j1):
+        parser.error('유한한 J1 각도를 입력하세요.')
+    rclpy.init(args=ros_args)
+    node = None
     try:
+        node = JointPublisher(options.j1)
         rclpy.spin(node)
-
     except KeyboardInterrupt:
         pass
-
     finally:
-        node.destroy_node()
-
+        if node is not None:
+            node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
 

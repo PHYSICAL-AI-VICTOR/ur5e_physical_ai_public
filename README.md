@@ -1,54 +1,27 @@
 # UR5e Physical AI — for Students
 
-## 1. 강의 주제
+[Notion 교재](https://careful-cord-c39.notion.site/For-Students-63717ebbc25583a796128150695006a7)
 
-로봇팔 구조와 ROS2 통신 기초
+UR5e 링크와 관절의 구조를 살펴보고 ROS 2 Topic으로 가상 관절 상태를 주고받습니다. TODO 1~6을 완성하고 두 Python 파일과 실행 결과를 제출합니다.
 
-UR5e 6축 로봇팔을 활용하여 Python으로 ROS2 Publisher와 Subscriber를 구현하고 Topic 통신 및 관절값에 따른 자세 변화를 학습합니다.
+## Ubuntu 24.04 LTS · ROS 2 Jazzy Desktop · Python 3.12
 
-## 2. 학생용 교재
-
-[Notion 학생용 교재](https://careful-cord-c39.notion.site/For-Students-63717ebbc25583a796128150695006a7)
-
-## 3. 실습 환경
-
-- Ubuntu 24.04 LTS
-- ROS2 Jazzy
-- Python 3.12
-- UR5e
-- RViz2
-
-## 4. 필수 패키지 설치
-
-ROS2 Jazzy Desktop이 설치된 Ubuntu 24.04 LTS 환경에서 진행합니다.
+ROS 2 Jazzy Desktop을 설치한 환경에서 진행합니다.
 
 ```bash
 sudo apt update
-
-sudo apt install -y \
-  ros-jazzy-ur-description \
-  ros-jazzy-robot-state-publisher \
-  ros-jazzy-rviz2 \
-  ros-jazzy-xacro \
-  ros-jazzy-rclpy \
-  ros-jazzy-sensor-msgs \
-  ros-jazzy-launch-ros \
-  git
-```
-
-## 5. 실습 코드 다운로드
-
-```bash
+sudo apt install -y git ros-jazzy-ur-description ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-xacro ros-jazzy-rclpy ros-jazzy-sensor-msgs ros-jazzy-launch-ros
 cd ~
-
-git clone -b main --single-branch \
-https://github.com/PHYSICAL-AI-VICTOR/ur5e_physical_ai_public.git \
-ur5e_student
+git clone -b main --single-branch https://github.com/PHYSICAL-AI-VICTOR/ur5e_physical_ai_public.git ur5e_student
 ```
 
-## 6. ROS2 환경 설정
+## 30분 실습
 
-모든 터미널에서 다음 명령어를 실행합니다.
+- `ur5e_motion.py`는 강사가 제공하는 모듈입니다. movej는 목표 관절각 6개(도)와 이동 시간(초)을 등록하고 즉시 반환합니다. 실제 URScript와 구분되는 RViz2 교육용 함수입니다.
+- `joint_publisher.py`의 1~4번에서 발행자를 만들고 현재 각도 `current_deg`를 라디안으로 변환해 JointState를 발행합니다.
+- `joint_subscriber.py`의 5~6번에서 관절 이름과 각도를 수신하여 라디안과 도로 표시합니다.
+
+각 터미널에서 다음 설정을 실행하세요.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -56,37 +29,14 @@ export ROS_DOMAIN_ID=88
 cd ~/ur5e_student
 ```
 
-## 7. 실습 파일
+1. 터미널 1에서 `ros2 launch ./ur5e_view.launch.py` 실행
+2. 터미널 2에서 `python3 joint_subscriber.py` 실행
+3. 터미널 3에서 `python3 joint_publisher.py --j1 0`으로 Home 확인 후 Ctrl+C
+4. 터미널 3에서 `python3 joint_publisher.py --j1 45` 실행. 옵션 생략 시 TARGET_DEG의 첫 값(초기 45도)을 사용합니다.
 
-| 파일명 | 역할 |
-|---|---|
-| ur5e_view.launch.py | UR5e 모델 및 RViz2 실행 |
-| joint_publisher.py | 관절 상태 데이터 발행 |
-| joint_subscriber.py | 관절 상태 데이터 수신 및 출력 |
+처음 4초는 Home, 이후 6초간 J1만 회전합니다. 최종 J1은 45°(약 0.7854 rad)이며 J2~J6는 그대로입니다. 기본편은 목표 자세를 계속 유지합니다.
 
-학생용 교재를 참고하여 TODO 1~6을 완성합니다.
-
-## 8. 실행 방법
-
-**Terminal 1 — UR5e 모델 실행**
-
-```bash
-ros2 launch ./ur5e_view.launch.py
-```
-
-**Terminal 2 — Publisher 실행**
-
-```bash
-python3 joint_publisher.py
-```
-
-**Terminal 3 — Subscriber 실행**
-
-```bash
-python3 joint_subscriber.py
-```
-
-**Terminal 4 — Topic 확인**
+터미널 4에서 확인합니다. 다른 검사 도구가 없으면 발행자 1개와 구독자 2개가 예상됩니다. 수신 빈도는 약 10 Hz이고 표 출력은 초당 최대 1회입니다.
 
 ```bash
 ros2 topic info /joint_states
@@ -94,21 +44,11 @@ ros2 topic echo /joint_states --once
 ros2 topic hz /joint_states
 ```
 
-## 9. 실습 완료 조건
+종료할 때 각 터미널에서 Ctrl+C를 누르세요.
 
-- TODO 1~6 구현 완료
-- RViz2에서 UR5e 로봇 모델 정상 표시
-- /joint_states Topic의 Publisher 1개, Subscription 2개 확인
-- 관절 상태 메시지 수신 주파수 약 10 Hz 확인
-- Subscriber에서 6개 관절의 Radian 및 Degree 확인
-- J1 관절값을 0도에서 45도로 변경하고 Publisher를 재실행하여 자세 변화 확인
+## 로봇 모델 출처
 
-## 10. 로봇 모델 출처
-
-- [Universal Robots UR5e](https://www.universal-robots.com/products/ur5e/)
-- [Universal Robots ROS2 Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/jazzy)
-
-공식 ur_description 패키지에서 제공하는 모델을 사용합니다.
+[Universal Robots UR5e](https://www.universal-robots.com/products/ur5e/) · [공식 ur_description 패키지](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/jazzy)
 
 ## Copyright
 
