@@ -36,7 +36,7 @@ cd ~/ur5e_student
 
 처음 4초는 Home, 이후 6초간 J1만 회전합니다. 최종 J1은 45°(약 0.7854 rad)이며 J2~J6는 그대로입니다. 기본편은 목표 자세를 계속 유지합니다.
 
-터미널 4에서 확인합니다. Publisher 1개와 Subscriber 2개이고 Subscriber 주기는 약 10 Hz입니다.
+터미널 4에서 확인합니다. /joint_states 토픽의 Publisher는 1개, Subscriber는 2개입니다. 메시지 발행 및 구독 주기는 약 10 Hz이며, 터미널 화면에는 초당 최대 1회 출력됩니다.
 
 ```bash
 ros2 topic info /joint_states
