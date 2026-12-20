@@ -1,7 +1,3 @@
-"""UR5e 가상 관절 상태 발행 | 학생용
-기본 목표 J1은 45도입니다. --j1 0 옵션으로 Home을 유지합니다.
-Task 1~4를 완성하세요. 보간 코드는 강사가 제공합니다.
-"""
 import argparse
 import math
 import time
@@ -16,7 +12,7 @@ JOINT_NAMES = [
     'shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint',
     'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint'
 ]
-# 학생 실습 | 첫 번째 값이 J1의 목표 각도입니다. 단위는 도입니다.
+# 학생 실습 | 첫 번째 값이 J1의 목표 각도입니다. 단위는 Degree입니다.
 TARGET_DEG = [45., -90., 90., -90., 0., 0.]
 
 
@@ -35,7 +31,7 @@ class JointPublisher(Node):
         super().__init__('joint_publisher')
         self.robot = basic_motion(j1) if motion is None else motion
 
-        # Task 1. JointState 발행자 생성 | 토픽 /joint_states, 큐 깊이 10
+        # Task 1. JointState Publisher 생성 | Topic /joint_states, Queue 깊이 10
         self.publisher_ = None
         if self.publisher_ is None:
             self.get_logger().warning('Publisher 생성 코드를 완성하세요.')
@@ -46,7 +42,7 @@ class JointPublisher(Node):
         self.get_logger().info('가상 관절 상태 발행 시작 | 목표 10 Hz')
 
     def timer_callback(self):
-        # 강사 제공 | 지금 발행할 각도 6개를 도 단위로 계산합니다.
+        # 지금 발행할 각도 6개를 Degree 단위로 계산합니다.
         elapsed = time.monotonic() - self.started
         current_deg = self.robot.positions_at(elapsed)
 
@@ -72,10 +68,10 @@ class JointPublisher(Node):
 
 def main(args=None):
     parser = argparse.ArgumentParser(description='UR5e RViz2 실습')
-    parser.add_argument('--j1', type=float, help='첫 관절 목표 각도(도)')
+    parser.add_argument('--j1', type=float, help='첫 관절 목표 각도(Degree)')
     options, ros_args = parser.parse_known_args(args)
     if options.j1 is not None and not math.isfinite(options.j1):
-        parser.error('유한한 J1 각도를 입력하세요.')
+        parser.error('J1 각도를 입력하세요.')
     rclpy.init(args=ros_args)
     node = None
     try:

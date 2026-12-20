@@ -1,6 +1,3 @@
-"""강사 제공 | RViz2 교육용 관절 궤적. 각도는 도, 시간은 초.
-URScript나 실제 하드웨어에 명령을 보내지 않습니다.
-"""
 import math
 
 HOME = (0., -90., 90., -90., 0., 0.)
@@ -9,7 +6,7 @@ HOME = (0., -90., 90., -90., 0., 0.)
 def _angles(values):
     result = tuple(float(x) for x in values)
     if len(result) != 6 or not all(map(math.isfinite, result)):
-        raise ValueError('유한한 관절 각도 6개가 필요합니다.')
+        raise ValueError('Joint 각도 6개가 필요합니다.')
     return result
 
 
@@ -26,7 +23,7 @@ class UR5eMotion:
         target = _angles(target)
         seconds = float(duration)
         if not math.isfinite(seconds) or seconds <= 0:
-            raise ValueError('이동 시간은 0보다 큰 유한한 값이어야 합니다.')
+            raise ValueError('이동 시간은 0보다 큰 값이어야 합니다.')
         self._steps.append((self.duration, seconds, self._last, target))
         self.duration += seconds
         self._last = target

@@ -17,9 +17,9 @@ git clone -b main --single-branch https://github.com/PHYSICAL-AI-VICTOR/ur5e_phy
 
 ## 30분 실습
 
-- `ur5e_motion.py`는 강사가 제공하는 모듈입니다. movej는 목표 관절각 6개(도)와 이동 시간(초)을 등록하고 즉시 반환합니다. 실제 URScript와 구분되는 RViz2 교육용 함수입니다.
-- `joint_publisher.py`의 1~4번에서 발행자를 만들고 현재 각도 `current_deg`를 라디안으로 변환해 JointState를 발행합니다.
-- `joint_subscriber.py`의 5~6번에서 관절 이름과 각도를 수신하여 라디안과 도로 표시합니다.
+- `ur5e_motion.py`는 강사가 제공하는 모듈입니다. movej는 목표 관절각 6개와 이동 시간(초)을 등록하고 즉시 반환합니다. 실제 URScript와 구분되는 RViz2 교육용 함수입니다.
+- `joint_publisher.py`의 1~4번에서 Publisher를 만들고 현재 각도 `current_deg`를 Radian으로 변환해 JointState를 발행합니다.
+- `joint_subscriber.py`의 5~6번에서 관절 이름과 각도를 구독하여 Radian과 Degree로 표시합니다.
 
 각 터미널에서 다음 설정을 실행하세요.
 
@@ -32,11 +32,11 @@ cd ~/ur5e_student
 1. 터미널 1에서 `ros2 launch ./ur5e_view.launch.py` 실행
 2. 터미널 2에서 `python3 joint_subscriber.py` 실행
 3. 터미널 3에서 `python3 joint_publisher.py --j1 0`으로 Home 확인 후 Ctrl+C
-4. 터미널 3에서 `python3 joint_publisher.py --j1 45` 실행. 옵션 생략 시 TARGET_DEG의 첫 값(초기 45도)을 사용합니다.
+4. 터미널 3에서 `python3 joint_publisher.py --j1 45` 실행. 옵션 생략 시 TARGET_DEG의 첫번째 값(초기 45도)을 사용합니다.
 
 처음 4초는 Home, 이후 6초간 J1만 회전합니다. 최종 J1은 45°(약 0.7854 rad)이며 J2~J6는 그대로입니다. 기본편은 목표 자세를 계속 유지합니다.
 
-터미널 4에서 확인합니다. 다른 검사 도구가 없으면 발행자 1개와 구독자 2개가 예상됩니다. 수신 빈도는 약 10 Hz이고 표 출력은 초당 최대 1회입니다.
+터미널 4에서 확인합니다. Publisher 1개와 Subscriber 2개이고 Subscriber 주기는 약 10 Hz입니다.
 
 ```bash
 ros2 topic info /joint_states
@@ -52,6 +52,4 @@ ros2 topic hz /joint_states
 
 ## Copyright
 
-Copyright © 2026 이충현 PHYSICAL-AI-VICTOR.
-
-본인이 작성한 코드는 교육 및 평가 목적으로 제공하며, 무단 상업적 이용 및 재배포를 금지합니다.
+Copyright © 2026 이충현 PHYSICAL-AI-VICTOR
