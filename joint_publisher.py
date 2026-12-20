@@ -1,4 +1,4 @@
-"""UR5e 가상 관절 상태 발행 | 강사용
+"""UR5e 가상 관절 상태 발행
 기본 목표 J1은 45도입니다. --j1 0 옵션으로 Home을 유지합니다.
 기본 실습 풀이입니다.
 """
@@ -16,7 +16,7 @@ JOINT_NAMES = [
     'shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint',
     'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint'
 ]
-# 학생 실습 | 첫 번째 값이 J1의 목표 각도입니다. 단위는 도입니다.
+# 학생 실습 | 첫 번째 값이 J1의 목표 각도입니다. 단위는 Degree입니다.
 TARGET_DEG = [45., -90., 90., -90., 0., 0.]
 
 
@@ -35,7 +35,7 @@ class JointPublisher(Node):
         super().__init__('joint_publisher')
         self.robot = basic_motion(j1) if motion is None else motion
 
-        # ANSWER 1. JointState 발행자 생성 | 토픽 /joint_states, 큐 깊이 10
+        # ANSWER 1. JointState Publisher 생성 | Topic /joint_states, Queue 깊이 10
         self.publisher_ = self.create_publisher(JointState, '/joint_states', 10)
         if self.publisher_ is None:
             self.get_logger().warning('Publisher 생성 코드를 완성하세요.')
@@ -43,7 +43,7 @@ class JointPublisher(Node):
 
         self.started = time.monotonic()
         self.timer = self.create_timer(0.1, self.timer_callback)
-        self.get_logger().info('가상 관절 상태 발행 시작 | 목표 10 Hz')
+        self.get_logger().info('가상 관절 상태 Publishing 시작 | 목표 10 Hz')
 
     def timer_callback(self):
         # 강사 제공 | 지금 발행할 각도 6개를 도 단위로 계산합니다.
@@ -53,7 +53,7 @@ class JointPublisher(Node):
         # ANSWER 2. current_deg의 각 값을 math.radians()로 변환
         positions_rad = [math.radians(angle) for angle in current_deg]
         if len(positions_rad) != len(JOINT_NAMES):
-            self.get_logger().warning('각도 6개를 변환하세요.', throttle_duration_sec=2.)
+            self.get_logger().warning('Degree 6개를 변환하세요.', throttle_duration_sec=2.)
             return
 
         msg = JointState()
@@ -72,10 +72,10 @@ class JointPublisher(Node):
 
 def main(args=None):
     parser = argparse.ArgumentParser(description='UR5e RViz2 실습')
-    parser.add_argument('--j1', type=float, help='첫 관절 목표 각도(도)')
+    parser.add_argument('--j1', type=float, help='첫 관절 목표 각도(Degree)')
     options, ros_args = parser.parse_known_args(args)
     if options.j1 is not None and not math.isfinite(options.j1):
-        parser.error('유한한 J1 각도를 입력하세요.')
+        parser.error('J1 각도를 입력하세요.')
     rclpy.init(args=ros_args)
     node = None
     try:

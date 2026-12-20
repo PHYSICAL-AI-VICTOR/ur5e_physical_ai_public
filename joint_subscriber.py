@@ -1,5 +1,5 @@
 """
-UR5e Joint State Subscriber - Instructor Solution
+UR5e Joint State Subscriber - Tutor Solution
 
 학습 목표:
 1. ROS2 Subscriber 생성
@@ -32,12 +32,8 @@ class JointSubscriber(Node):
         self.last_display_time = None
 
         # ANSWER 5: Subscriber 생성
-        #
-        # Publisher와 동일한 Message Type과
-        # Topic 이름을 사용합니다.
-        #
-        # 메시지가 수신되어 처리될 때
-        # listener_callback 함수가 실행됩니다.
+        # Publisher와 동일한 Message Type과 Topic 이름을 사용합니다.
+        # 메시지가 수신되어 처리될 때 listener_callback 함수가 실행됩니다.
 
         self.subscription = self.create_subscription(
             JointState,
@@ -57,9 +53,7 @@ class JointSubscriber(Node):
         self.message_count += 1
 
         # ANSWER 6-1: JointState 데이터 추출
-        #
-        # 수신한 메시지 객체에서
-        # 관절 이름과 위치를 가져옵니다.
+        # 수신한 메시지 객체에서 관절 이름과 위치를 가져옵니다.
 
         joint_names = msg.name
         positions_rad = msg.position
@@ -76,9 +70,7 @@ class JointSubscriber(Node):
             return
 
         # ANSWER 6-2: Radian을 Degree로 변환
-        #
-        # ROS2 통신에서는 Radian을 사용하고,
-        # 사람이 쉽게 이해하도록 Degree도 출력합니다.
+        # ROS2 통신에서는 Radian을 사용하고 사람이 쉽게 이해하도록 Degree도 출력합니다.
 
         positions_deg = [
             math.degrees(angle)

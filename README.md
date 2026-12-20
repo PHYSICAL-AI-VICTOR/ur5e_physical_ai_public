@@ -2,11 +2,11 @@
 
 [Notion 교재](https://careful-cord-c39.notion.site/For-Tutor-48917ebbc2558306908f01eb925f9fec)
 
-UR5e 링크와 관절의 구조를 살펴보고 ROS 2 Topic으로 가상 관절 상태를 주고받습니다. 기본 과제 풀이와 선택형 연속 동작 예제를 제공합니다.
+UR5e 링크와 관절의 구조를 살펴보고 ROS2 Topic으로 가상 관절 상태를 주고받습니다. 기본 과제 풀이와 선택형 연속 동작 예제를 제공합니다.
 
 ## Ubuntu 24.04 LTS · ROS 2 Jazzy Desktop · Python 3.12
 
-ROS 2 Jazzy Desktop을 설치한 환경에서 진행합니다.
+ROS2 Jazzy를 설치한 환경에서 진행합니다.
 
 ```bash
 sudo apt update
@@ -21,7 +21,7 @@ git clone -b solution --single-branch https://github.com/PHYSICAL-AI-VICTOR/ur5e
 - `joint_publisher.py`의 1~4번에서 발행자를 만들고 현재 각도 `current_deg`를 라디안으로 변환해 JointState를 발행합니다.
 - `joint_subscriber.py`의 5~6번에서 관절 이름과 각도를 수신하여 라디안과 도로 표시합니다.
 
-각 터미널에서 다음 설정을 실행하세요.
+각 터미널에서 다음을 실행하세요.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -62,6 +62,4 @@ Enter를 누르면 처음 10초간 Home을 유지한 뒤 5개 목표를 순서�
 
 ## Copyright
 
-Copyright © 2026 이충현 PHYSICAL-AI-VICTOR.
-
-본인이 작성한 코드는 교육 및 평가 목적으로 제공하며, 무단 상업적 이용 및 재배포를 금지합니다.
+Copyright © 2026 이충현 PHYSICAL-AI-VICTOR

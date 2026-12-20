@@ -1,4 +1,4 @@
-"""강사 확장 예제. 기존 Publisher를 종료하고 이 파일만 실행합니다."""
+"""기존 Publisher를 종료하고 이 파일만 실행합니다."""
 import sys
 import time
 from select import select
