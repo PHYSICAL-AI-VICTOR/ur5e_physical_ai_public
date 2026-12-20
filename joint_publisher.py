@@ -1,6 +1,6 @@
 """UR5e 가상 관절 상태 발행 | 학생용
 기본 목표 J1은 45도입니다. --j1 0 옵션으로 Home을 유지합니다.
-TODO 1~4를 완성하세요. 보간 코드는 강사가 제공합니다.
+Task 1~4를 완성하세요. 보간 코드는 강사가 제공합니다.
 """
 import argparse
 import math
@@ -35,7 +35,7 @@ class JointPublisher(Node):
         super().__init__('joint_publisher')
         self.robot = basic_motion(j1) if motion is None else motion
 
-        # TODO 1. JointState 발행자 생성 | 토픽 /joint_states, 큐 깊이 10
+        # Task 1. JointState 발행자 생성 | 토픽 /joint_states, 큐 깊이 10
         self.publisher_ = None
         if self.publisher_ is None:
             self.get_logger().warning('Publisher 생성 코드를 완성하세요.')
@@ -50,7 +50,7 @@ class JointPublisher(Node):
         elapsed = time.monotonic() - self.started
         current_deg = self.robot.positions_at(elapsed)
 
-        # TODO 2. current_deg의 각 값을 math.radians()로 변환
+        # Task 2. current_deg의 각 값을 math.radians()로 변환
         positions_rad = []
         if len(positions_rad) != len(JOINT_NAMES):
             self.get_logger().warning('각도 6개를 변환하세요.', throttle_duration_sec=2.)
@@ -59,14 +59,14 @@ class JointPublisher(Node):
         msg = JointState()
         msg.header.stamp = self.get_clock().now().to_msg()
 
-        # TODO 3. JOINT_NAMES와 positions_rad를 같은 순서로 저장
+        # Task 3. JOINT_NAMES와 positions_rad를 같은 순서로 저장
         msg.name = []
         msg.position = []
         if len(msg.name) != 6 or len(msg.position) != 6:
             self.get_logger().warning('JointState를 완성하세요.', throttle_duration_sec=2.)
             return
 
-        # TODO 4. 생성한 Publisher로 msg 발행
+        # Task 4. 생성한 Publisher로 msg 발행
         pass
 
 

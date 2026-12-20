@@ -7,7 +7,7 @@ UR5e Joint State Subscriber - Student Starter Code
 3. JointState 메시지에서 관절 데이터를 추출할 수 있다.
 4. Radian을 Degree로 변환할 수 있다.
 
-TODO 5 ~ TODO 6을 순서대로 완성하세요.
+Task 5 ~ Task 6을 순서대로 완성하세요.
 """
 
 import math
@@ -30,7 +30,7 @@ class JointSubscriber(Node):
         # 화면 출력 주기 관리
         self.last_display_time = None
 
-        # TODO 5: Subscriber 생성
+        # Task 5: Subscriber 생성
         # Message Type: JointState
         # Topic: /joint_states
         # Callback: self.listener_callback
@@ -40,7 +40,7 @@ class JointSubscriber(Node):
 
         if self.subscription is None:
             self.get_logger().warning(
-                'TODO 5: Subscriber를 먼저 완성하세요.'
+                'Task 5: Subscriber를 먼저 완성하세요.'
             )
             return
 
@@ -54,7 +54,7 @@ class JointSubscriber(Node):
         # 메시지를 수신할 때마다 횟수 증가
         self.message_count += 1
 
-        # TODO 6-1: JointState 데이터 추출
+        # Task 6-1: JointState 데이터 추출
         # msg에서 관절 이름과 위치를 가져오세요.
 
         joint_names = []
@@ -65,19 +65,19 @@ class JointSubscriber(Node):
             or len(positions_rad) != 6
         ):
             self.get_logger().warning(
-                'TODO 6-1: 6개 관절 데이터를 추출하세요.',
+                'Task 6-1: 6개 관절 데이터를 추출하세요.',
                 throttle_duration_sec=2.0
             )
             return
 
-        # TODO 6-2: Radian을 Degree로 변환
+        # Task 6-2: Radian을 Degree로 변환
         # Hint: math.degrees()
 
         positions_deg = []
 
         if len(positions_deg) != len(joint_names):
             self.get_logger().warning(
-                'TODO 6-2: Radian을 Degree로 변환하세요.',
+                'Task 6-2: Radian을 Degree로 변환하세요.',
                 throttle_duration_sec=2.0
             )
             return

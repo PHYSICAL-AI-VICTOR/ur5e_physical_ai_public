@@ -2,7 +2,7 @@
 
 [Notion 교재](https://careful-cord-c39.notion.site/For-Students-63717ebbc25583a796128150695006a7)
 
-UR5e 링크와 관절의 구조를 살펴보고 ROS 2 Topic으로 가상 관절 상태를 주고받습니다. TODO 1~6을 완성하고 두 Python 파일과 실행 결과를 제출합니다.
+UR5e 링크와 관절의 구조를 살펴보고 ROS 2 Topic으로 가상 관절 상태를 주고받습니다. Task 1~6을 완성하고 두 Python 파일과 실행 결과를 제출합니다.
 
 ## Ubuntu 24.04 LTS · ROS 2 Jazzy Desktop · Python 3.12
 
